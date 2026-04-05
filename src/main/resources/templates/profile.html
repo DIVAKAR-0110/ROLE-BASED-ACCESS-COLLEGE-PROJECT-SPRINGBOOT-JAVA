@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script defer th:src="@{/js/alpine.min.js}"></script>
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body class="shell noise">
+<div class="page-wrap">
+    <section class="cit-banner reveal mb-6">
+        <div class="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-4">
+                <div class="cit-logo-wrap">
+                    <img class="h-full w-full object-contain" th:src="@{/images/img.png}" alt="CIT Logo">
+                </div>
+                <div>
+                    <p class="cit-subtitle">COIMBATORE INSTITUTE OF TECHNOLOGY</p>
+                    <h1 class="cit-title">Institution Profile View</h1>
+                    <p class="cit-meta">Inspect the account details and authorities active for the current CIT portal session.</p>
+                </div>
+            </div>
+            <a class="btn-secondary" href="https://cit.edu.in/" target="_blank" rel="noreferrer">Official Website</a>
+        </div>
+    </section>
+
+    <header class="glass-card reveal px-5 py-5 sm:px-6">
+        <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+                <div class="hero-chip">Account Details</div>
+                <h1 class="mt-4 text-3xl font-semibold text-white sm:text-4xl">User Profile</h1>
+                <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-300">See the account identity, department, and authorities that currently shape your access.</p>
+            </div>
+            <a class="btn-secondary" th:href="@{/dashboard}">Back to Dashboard</a>
+        </div>
+    </header>
+
+    <main class="mt-6 grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+        <section class="panel-card reveal p-6 sm:p-8">
+            <p class="text-xs uppercase tracking-[0.24em] text-cyan-200">Identity</p>
+            <div class="mt-5 space-y-4 text-sm text-slate-200">
+                <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4">
+                    <p class="text-xs uppercase tracking-[0.22em] text-slate-400">Username</p>
+                    <p class="mt-2 text-lg font-semibold text-white" th:text="${username}"></p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4" th:if="${currentUser != null}">
+                    <p class="text-xs uppercase tracking-[0.22em] text-slate-400">Full Name</p>
+                    <p class="mt-2 text-lg font-semibold text-white" th:text="${currentUser.fullName}"></p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4" th:if="${currentUser != null}">
+                    <p class="text-xs uppercase tracking-[0.22em] text-slate-400">Email</p>
+                    <p class="mt-2 text-lg font-semibold text-white" th:text="${currentUser.email}"></p>
+                </div>
+                <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-4" th:if="${currentUser != null}">
+                    <p class="text-xs uppercase tracking-[0.22em] text-slate-400">Department</p>
+                    <p class="mt-2 text-lg font-semibold text-white" th:text="${currentUser.department}"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="panel-card reveal p-6 sm:p-8">
+            <p class="text-xs uppercase tracking-[0.24em] text-cyan-200">Granted Authorities</p>
+            <h2 class="mt-4 text-2xl font-semibold text-white">Current Role Map</h2>
+            <p class="mt-3 text-sm leading-6 text-slate-300">These Spring Security authorities determine what this account can access inside the application.</p>
+            <div class="mt-6 flex flex-wrap gap-3">
+                <span class="badge" th:each="role : ${roles}" th:text="${role}"></span>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer reveal">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <p>Profile and authority summary for the CIT RBAC project.</p>
+            <p class="text-slate-400">This page reflects the exact permissions granted to the signed-in account.</p>
+        </div>
+    </footer>
+</div>
+</body>
+</html>

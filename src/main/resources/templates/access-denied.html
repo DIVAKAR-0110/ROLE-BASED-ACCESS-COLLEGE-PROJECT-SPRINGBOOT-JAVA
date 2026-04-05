@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body class="shell noise">
+<div class="page-wrap flex min-h-screen items-center justify-center">
+    <div class="w-full max-w-3xl space-y-6">
+    <section class="cit-banner reveal">
+        <div class="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div class="flex items-center gap-4">
+                <div class="cit-logo-wrap">
+                    <img class="h-full w-full object-contain" th:src="@{/images/img.png}" alt="CIT Logo">
+                </div>
+                <div>
+                    <p class="cit-subtitle">COIMBATORE INSTITUTE OF TECHNOLOGY</p>
+                    <h1 class="cit-title">Protected CIT Portal Area</h1>
+                    <p class="cit-meta">Institution access is controlled by dynamic RBAC policies.</p>
+                </div>
+            </div>
+            <a class="btn-secondary" href="https://cit.edu.in/" target="_blank" rel="noreferrer">Official Website</a>
+        </div>
+    </section>
+
+    <section class="glass-card reveal p-8 text-center sm:p-10">
+        <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full border border-rose-300/20 bg-rose-400/10 text-4xl text-rose-200">!</div>
+        <h1 class="mt-6 text-4xl font-semibold text-white">Access Denied</h1>
+        <p class="mt-4 text-sm leading-7 text-slate-300">
+            Your current role does not have permission to open this page or perform this action. Return to the dashboard and continue with the modules available to your account.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a class="btn-primary" th:href="@{/dashboard}">Return to Dashboard</a>
+            <a class="btn-secondary" th:href="@{/profile}">View Profile</a>
+        </div>
+    </section>
+    </div>
+</div>
+</body>
+</html>
